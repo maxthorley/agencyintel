@@ -1,0 +1,128 @@
+:root {
+    --matrix-green: #00ff41;
+    --dark-bg: #0a0a0a;
+    --brutalist-border: 3px solid var(--matrix-green);
+    --street-gray: #1a1a1a;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--matrix-green);
+    font-family: 'JetBrains Mono', monospace;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+}
+
+/* Scanner effect */
+.scanner-line {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: rgba(0, 255, 65, 0.2);
+    box-shadow: 0 0 10px var(--matrix-green);
+    z-index: 999;
+    animation: scan 4s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes scan {
+    0% { top: 0; }
+    100% { top: 100%; }
+}
+
+header {
+    padding: 2rem;
+    border-bottom: var(--brutalist-border);
+    background: var(--dark-bg);
+}
+
+.logo {
+    font-size: 3rem;
+    margin: 0;
+    font-weight: 800;
+    color: var(--matrix-green);
+}
+
+.status-bar {
+    font-size: 0.8rem;
+    margin-top: 10px;
+    opacity: 0.8;
+}
+
+#filters {
+    padding: 1rem 2rem;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    background: var(--dark-bg);
+    border-bottom: var(--brutalist-border);
+}
+
+.filter-btn {
+    background: transparent;
+    border: 1px solid var(--matrix-green);
+    color: var(--matrix-green);
+    padding: 10px 20px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background: var(--matrix-green);
+    color: var(--dark-bg);
+    box-shadow: 5px 5px 0px rgba(0, 255, 65, 0.3);
+}
+
+#news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    padding: 2rem;
+    gap: 0; /* Brutalist overlap style */
+}
+
+.card {
+    border: 1px solid var(--matrix-green);
+    padding: 1.5rem;
+    background: var(--dark-bg);
+    margin: -1px; /* Overlap borders for brutalist look */
+}
+
+.card:hover {
+    background: var(--street-gray);
+    z-index: 10;
+    outline: 2px solid var(--matrix-green);
+}
+
+.card-tag {
+    font-weight: bold;
+    font-size: 0.7rem;
+    background: var(--matrix-green);
+    color: var(--dark-bg);
+    padding: 2px 5px;
+    display: inline-block;
+}
+
+.card-title a {
+    color: var(--matrix-green);
+    text-decoration: none;
+    display: block;
+    margin: 1rem 0;
+    font-size: 1.2rem;
+}
+
+.card-desc {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    text-transform: none; /* Keep descriptions readable */
+}
+
+.card-meta {
+    margin-top: 1.5rem;
+    font-size: 0.7rem;
+    border-top: 1px dashed var(--matrix-green);
+    padding-top: 0.5rem;
+}
